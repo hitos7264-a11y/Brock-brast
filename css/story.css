@@ -1,0 +1,289 @@
+/* ===== Story Mode ===== */
+
+.story-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md);
+}
+
+.story-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.story-chapter {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: var(--border-thin);
+    transition: all var(--timing-normal);
+}
+
+.story-chapter.locked {
+    opacity: 0.5;
+    filter: grayscale(0.8);
+}
+
+.story-chapter-header {
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-md);
+    color: white;
+    overflow: hidden;
+}
+
+.story-chapter-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6);
+    z-index: 0;
+}
+
+.story-chapter-number {
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    padding: 4px 10px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: var(--radius-round);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 1;
+}
+
+.story-chapter-title {
+    position: relative;
+    z-index: 1;
+    font-size: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.story-chapter-body {
+    padding: var(--space-md);
+}
+
+.story-chapter-desc {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-sm);
+    line-height: 1.5;
+}
+
+.story-chapter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.story-chapter-stars {
+    display: flex;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.story-chapter-stars i.earned {
+    color: #fbbf24;
+    text-shadow: 0 0 6px #f59e0b;
+}
+
+.story-chapter-stars i.empty {
+    color: var(--text-muted);
+}
+
+.story-chapter-play-btn {
+    padding: 8px 16px;
+    background: var(--grad-primary);
+    color: white;
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.story-chapter-play-btn:disabled {
+    background: var(--bg-tertiary);
+    box-shadow: none;
+    color: var(--text-muted);
+}
+
+.story-chapter-lock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    color: var(--text-muted);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Chapter backgrounds */
+.chapter-bg-1 { background: linear-gradient(135deg, #4338ca, #7c3aed, #ec4899); }
+.chapter-bg-2 { background: linear-gradient(135deg, #0891b2, #06b6d4, #14b8a6); }
+.chapter-bg-3 { background: linear-gradient(135deg, #dc2626, #f59e0b, #fbbf24); }
+.chapter-bg-4 { background: linear-gradient(135deg, #166534, #22c55e, #84cc16); }
+.chapter-bg-5 { background: linear-gradient(135deg, #1e1b4b, #4c1d95, #a855f7); }
+.chapter-bg-6 { background: linear-gradient(135deg, #78350f, #b45309, #f97316); }
+.chapter-bg-7 { background: linear-gradient(135deg, #7f1d1d, #dc2626, #f472b6); }
+.chapter-bg-8 { background: linear-gradient(135deg, #0c4a6e, #0284c7, #60a5fa); }
+.chapter-bg-9 { background: linear-gradient(135deg, #365314, #65a30d, #eab308); }
+.chapter-bg-10 { background: linear-gradient(135deg, #500724, #be185d, #f59e0b); }
+
+/* Story Dialog */
+#story-dialog-screen {
+    background: #000;
+}
+
+.story-dialog-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: background-image var(--timing-slow);
+    z-index: 0;
+}
+
+.story-dialog-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.story-dialog-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-md);
+    padding-bottom: calc(var(--space-md) + var(--safe-bottom));
+}
+
+.story-character {
+    position: absolute;
+    bottom: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 280px;
+    transition: all var(--timing-slow) var(--ease-out);
+}
+
+.story-character-portrait {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.story-dialog-box {
+    position: relative;
+    background: rgba(20, 25, 50, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: var(--space-md);
+    padding-bottom: var(--space-lg);
+    box-shadow: var(--shadow-xl);
+    min-height: 140px;
+}
+
+.story-speaker {
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    padding: 4px 12px;
+    background: var(--grad-primary);
+    color: white;
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.story-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    min-height: 80px;
+    white-space: pre-wrap;
+}
+
+.story-next-indicator {
+    position: absolute;
+    bottom: 8px;
+    right: 16px;
+    color: var(--color-primary-light);
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.story-skip-btn {
+    position: absolute;
+    top: calc(var(--safe-top) + 12px);
+    right: 12px;
+    padding: 6px 14px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    border: var(--border-thin);
+    z-index: 2;
+}
+
+/* Character animation */
+.story-character.enter {
+    animation: characterEnter 0.5s var(--ease-out);
+}
+
+.story-character.exit {
+    animation: characterExit 0.5s var(--ease-out) forwards;
+}
+
+@keyframes characterEnter {
+    0% { transform: translate(-50%, 30px); opacity: 0; }
+    100% { transform: translateX(-50%); opacity: 1; }
+}
+
+@keyframes characterExit {
+    0% { transform: translateX(-50%); opacity: 1; }
+    100% { transform: translate(-50%, 30px); opacity: 0; }
+}
+
+/* Character emotion effects */
+.story-character.shake {
+    animation: characterShake 0.4s ease-in-out 2;
+}
+
+@keyframes characterShake {
+    0%, 100% { transform: translateX(-50%); }
+    25% { transform: translate(-55%, 0); }
+    75% { transform: translate(-45%, 0); }
+}
+
+.story-character.bounce {
+    animation: characterBounce 0.5s ease-in-out 2;
+}
+
+@keyframes characterBounce {
+    0%, 100% { transform: translateX(-50%); }
+    50% { transform: translate(-50%, -15px); }
+}

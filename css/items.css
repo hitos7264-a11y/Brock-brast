@@ -1,0 +1,215 @@
+/* ===== Items Screen ===== */
+
+.items-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.items-tabs {
+    display: flex;
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-xs);
+    background: var(--bg-secondary);
+    border-bottom: var(--border-thin);
+    flex-shrink: 0;
+}
+
+.items-tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    transition: all var(--timing-fast);
+}
+
+.items-tab.active {
+    background: var(--grad-primary);
+    color: white;
+}
+
+.items-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    grid-auto-rows: min-content;
+}
+
+.item-card {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    border: 2px solid transparent;
+    transition: all var(--timing-normal);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.item-card.rarity-common { border-color: var(--rarity-common); }
+.item-card.rarity-uncommon { border-color: var(--rarity-uncommon); }
+.item-card.rarity-rare { 
+    border-color: var(--rarity-rare);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+}
+.item-card.rarity-epic { 
+    border-color: var(--rarity-epic);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+.item-card.rarity-legendary { 
+    border-color: var(--rarity-legendary);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+}
+.item-card.rarity-mythic { 
+    border-color: var(--rarity-mythic);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+
+.item-card.rarity-legendary::before,
+.item-card.rarity-mythic::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(245, 158, 11, 0.3), transparent, transparent);
+    animation: rarityRotate 4s linear infinite;
+    z-index: 0;
+}
+
+.item-card.rarity-mythic::before {
+    background: conic-gradient(from 0deg, transparent, rgba(239, 68, 68, 0.4), transparent, transparent);
+    animation-duration: 3s;
+}
+
+@keyframes rarityRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.item-icon {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.item-icon.item-type-bomb { color: var(--color-danger); }
+.item-icon.item-type-shuffle { color: var(--color-info); }
+.item-icon.item-type-hammer { color: var(--color-warning); }
+.item-icon.item-type-rainbow { 
+    color: transparent;
+    background: var(--grad-rainbow);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+.item-icon.item-type-boost { color: var(--color-success); }
+.item-icon.item-type-magnet { color: #ec4899; }
+.item-icon.item-type-freeze { color: #06b6d4; }
+.item-icon.item-type-lightning { color: #eab308; }
+
+.item-name {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.item-count {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-round);
+    background: var(--color-primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.item-rarity-label {
+    position: relative;
+    z-index: 1;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.rarity-common .item-rarity-label { color: var(--rarity-common); }
+.rarity-uncommon .item-rarity-label { color: var(--rarity-uncommon); }
+.rarity-rare .item-rarity-label { color: var(--rarity-rare); }
+.rarity-epic .item-rarity-label { color: var(--rarity-epic); }
+.rarity-legendary .item-rarity-label { color: var(--rarity-legendary); }
+.rarity-mythic .item-rarity-label { color: var(--rarity-mythic); }
+
+/* Item Detail Modal */
+.item-detail-modal {
+    text-align: center;
+}
+
+.item-detail-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.item-detail-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.item-detail-desc {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.item-detail-count {
+    padding: var(--space-xs) var(--space-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    margin-bottom: var(--space-lg);
+    display: inline-block;
+}
+
+.item-detail-count b {
+    color: var(--color-primary-light);
+    font-size: 16px;
+}

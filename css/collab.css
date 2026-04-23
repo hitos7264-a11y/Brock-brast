@@ -1,0 +1,183 @@
+/* ===== Collab ===== */
+
+.collab-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md);
+}
+
+.collab-banner-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.collab-banner {
+    position: relative;
+    height: 200px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    transition: all var(--timing-normal);
+}
+
+.collab-banner:active {
+    transform: scale(0.98);
+}
+
+.collab-banner-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.collab-bg-1 {
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.8), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.8), transparent 60%),
+        linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+}
+
+.collab-bg-2 {
+    background: 
+        radial-gradient(circle at 70% 30%, rgba(251, 191, 36, 0.7), transparent 60%),
+        radial-gradient(circle at 30% 70%, rgba(239, 68, 68, 0.7), transparent 60%),
+        linear-gradient(135deg, #450a0a 0%, #0f172a 100%);
+}
+
+.collab-bg-3 {
+    background: 
+        radial-gradient(circle at 50% 20%, rgba(34, 197, 94, 0.7), transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.8), transparent 60%),
+        linear-gradient(180deg, #064e3b 0%, #0c4a6e 100%);
+}
+
+.collab-bg-4 {
+    background: 
+        radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.8), transparent 60%),
+        radial-gradient(circle at 70% 50%, rgba(236, 72, 153, 0.8), transparent 60%),
+        linear-gradient(135deg, #3b0764 0%, #500724 100%);
+}
+
+.collab-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        transparent 30%,
+        rgba(0, 0, 0, 0.6) 70%,
+        rgba(0, 0, 0, 0.9) 100%);
+    z-index: 1;
+}
+
+.collab-banner-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-md);
+}
+
+.collab-banner-label {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-round);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 8px;
+    align-self: flex-start;
+    border: var(--border-thin);
+}
+
+.collab-banner-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 4px;
+}
+
+.collab-banner-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--space-sm);
+}
+
+.collab-banner-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.collab-banner-timer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: rgba(239, 68, 68, 0.8);
+    border-radius: var(--radius-round);
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+}
+
+.collab-banner-btn {
+    padding: 6px 16px;
+    background: var(--grad-gold);
+    color: #2d1b00;
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.collab-banner-new {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background: var(--color-danger);
+    color: white;
+    border-radius: var(--radius-round);
+    font-size: 10px;
+    font-weight: 700;
+    z-index: 3;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    animation: collabNewPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes collabNewPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Collab decorative elements */
+.collab-chars {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.collab-char-silhouette {
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.3;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    filter: blur(0.5px);
+}

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="description" content="Block Blast Ultimate - 究極のブロックパズルゲーム">
+    <title>Block Blast Ultimate - 究極のブロックパズル</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/title.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/blocks.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/super-animations.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/items.css">
+    <link rel="stylesheet" href="css/upgrades.css">
+    <link rel="stylesheet" href="css/bot-battle.css">
+    <link rel="stylesheet" href="css/collab.css">
+    <link rel="stylesheet" href="css/terms.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ローディング画面 -->
+        <section id="loading-screen" class="screen active">
+            <div class="loading-container">
+                <div class="loading-logo">
+                    <div class="logo-block logo-block-1"></div>
+                    <div class="logo-block logo-block-2"></div>
+                    <div class="logo-block logo-block-3"></div>
+                    <div class="logo-block logo-block-4"></div>
+                    <div class="logo-block logo-block-5"></div>
+                    <div class="logo-block logo-block-6"></div>
+                </div>
+                <h1 class="loading-title">BLOCK BLAST</h1>
+                <p class="loading-subtitle">ULTIMATE EDITION</p>
+                <div class="loading-bar-container">
+                    <div class="loading-bar">
+                        <div id="loading-progress" class="loading-progress"></div>
+                    </div>
+                    <p id="loading-text" class="loading-text">初期化中...</p>
+                    <p id="loading-percent" class="loading-percent">0%</p>
+                </div>
+                <div class="loading-tips">
+                    <p id="loading-tip" class="loading-tip">💡 ヒント: 連鎖を繋げてハイスコアを狙おう！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- タイトル画面 -->
+        <section id="title-screen" class="screen">
+            <div class="title-bg">
+                <div class="title-particles"></div>
+                <canvas id="title-canvas"></canvas>
+            </div>
+            <div class="title-content">
+                <div class="title-logo-wrapper">
+                    <div class="title-blocks">
+                        <div class="title-block tb-1"></div>
+                        <div class="title-block tb-2"></div>
+                        <div class="title-block tb-3"></div>
+                        <div class="title-block tb-4"></div>
+                        <div class="title-block tb-5"></div>
+                        <div class="title-block tb-6"></div>
+                        <div class="title-block tb-7"></div>
+                        <div class="title-block tb-8"></div>
+                        <div class="title-block tb-9"></div>
+                    </div>
+                    <h1 class="title-main">BLOCK<br><span class="title-accent">BLAST</span></h1>
+                    <p class="title-sub">ULTIMATE EDITION</p>
+                    <p class="title-version">Ver. 2.4.7</p>
+                </div>
+                <button id="title-start-btn" class="title-start-btn">
+                    <span class="title-start-text">TAP TO START</span>
+                    <span class="title-start-pulse"></span>
+                </button>
+                <div class="title-footer">
+                    <p>© 2026 Block Blast Studio</p>
+                    <p><a href="#" id="title-terms-link">利用規約</a> | <a href="#" id="title-privacy-link">プライバシー</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- メインメニュー -->
+        <section id="main-menu" class="screen">
+            <header class="menu-header">
+                <div class="menu-user-info">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">プレイヤー</div>
+                        <div class="user-level">
+                            <span class="level-label">Lv.</span>
+                            <span id="user-level">1</span>
+                            <div class="exp-bar">
+                                <div id="exp-fill" class="exp-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-currencies">
+                    <div class="currency currency-coin">
+                        <i class="fas fa-coins"></i>
+                        <span id="currency-coins">0</span>
+                    </div>
+                    <div class="currency currency-gem">
+                        <i class="fas fa-gem"></i>
+                        <span id="currency-gems">0</span>
+                    </div>
+                    <div class="currency currency-energy">
+                        <i class="fas fa-bolt"></i>
+                        <span id="currency-energy">5</span>
+                        <span class="currency-max">/5</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="menu-main">
+                <div class="menu-banner" id="menu-banner">
+                    <div class="banner-slide active">
+                        <div class="banner-gradient banner-gradient-1"></div>
+                        <div class="banner-content">
+                            <h3>スペシャルイベント開催中！</h3>
+                            <p>期間限定コラボで限定ブロックをゲット！</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-mode-grid">
+                    <button class="mode-card mode-card-classic" data-mode="classic">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>クラシック</h3>
+                            <p>定番のブロックパズル</p>
+                        </div>
+                        <div class="mode-card-badge">人気</div>
+                    </button>
+
+                    <button class="mode-card mode-card-story" data-mode="story">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>ストーリー</h3>
+                            <p>全50章の冒険</p>
+                        </div>
+                        <div class="mode-card-badge">NEW</div>
+                    </button>
+
+                    <button class="mode-card mode-card-bot" data-mode="bot">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>ボット対戦</h3>
+                            <p>AIと頭脳バトル</p>
+                        </div>
+                    </button>
+
+                    <button class="mode-card mode-card-endless" data-mode="endless">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>エンドレス</h3>
+                            <p>限界に挑戦</p>
+                        </div>
+                    </button>
+
+                    <button class="mode-card mode-card-timeattack" data-mode="timeattack">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-stopwatch"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>タイムアタック</h3>
+                            <p>3分間の激闘</p>
+                        </div>
+                    </button>
+
+                    <button class="mode-card mode-card-puzzle" data-mode="puzzle">
+                        <div class="mode-card-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="mode-card-info">
+                            <h3>パズル</h3>
+                            <p>頭脳を試す</p>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="menu-features">
+                    <button class="feature-btn" data-feature="upgrade">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>強化</span>
+                    </button>
+                    <button class="feature-btn" data-feature="items">
+                        <i class="fas fa-flask"></i>
+                        <span>アイテム</span>
+                    </button>
+                    <button class="feature-btn" data-feature="shop">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>ショップ</span>
+                    </button>
+                    <button class="feature-btn" data-feature="collab">
+                        <i class="fas fa-star"></i>
+                        <span>コラボ</span>
+                    </button>
+                    <button class="feature-btn" data-feature="achievements">
+                        <i class="fas fa-trophy"></i>
+                        <span>実績</span>
+                    </button>
+                    <button class="feature-btn" data-feature="ranking">
+                        <i class="fas fa-medal"></i>
+                        <span>ランキング</span>
+                    </button>
+                </div>
+
+                <div class="menu-daily">
+                    <h3><i class="fas fa-calendar-check"></i> デイリーミッション</h3>
+                    <div id="daily-missions" class="daily-missions">
+                        <!-- JS で挿入 -->
+                    </div>
+                </div>
+            </main>
+
+            <nav class="menu-bottom-nav">
+                <button class="nav-btn active" data-nav="home">
+                    <i class="fas fa-home"></i>
+                    <span>ホーム</span>
+                </button>
+                <button class="nav-btn" data-nav="friends">
+                    <i class="fas fa-users"></i>
+                    <span>フレンド</span>
+                </button>
+                <button class="nav-btn nav-btn-play">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="nav-btn" data-nav="events">
+                    <i class="fas fa-gift"></i>
+                    <span>イベント</span>
+                </button>
+                <button class="nav-btn" data-nav="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>設定</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- ゲーム画面 -->
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <button id="game-pause-btn" class="game-btn game-pause-btn">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <div class="game-stats">
+                    <div class="game-score">
+                        <span class="score-label">SCORE</span>
+                        <span id="game-score" class="score-value">0</span>
+                    </div>
+                    <div class="game-combo" id="game-combo-display">
+                        <span class="combo-label">COMBO</span>
+                        <span id="game-combo" class="combo-value">x0</span>
+                    </div>
+                </div>
+                <button id="game-item-btn" class="game-btn game-item-btn">
+                    <i class="fas fa-flask"></i>
+                    <span id="item-count" class="item-badge">3</span>
+                </button>
+            </header>
+
+            <div class="game-sub-header">
+                <div class="game-level">
+                    <span>Lv.<span id="game-level">1</span></span>
+                </div>
+                <div class="game-progress">
+                    <div id="game-progress-fill" class="game-progress-fill"></div>
+                    <span id="game-progress-text" class="game-progress-text">0 / 1000</span>
+                </div>
+                <div class="game-high-score">
+                    <i class="fas fa-crown"></i>
+                    <span id="game-high-score">0</span>
+                </div>
+            </div>
+
+            <div class="game-main">
+                <div class="game-board-wrapper">
+                    <canvas id="game-board-canvas"></canvas>
+                    <canvas id="game-effects-canvas"></canvas>
+                    <canvas id="game-super-canvas"></canvas>
+                    <div id="game-board-overlay" class="game-board-overlay"></div>
+                </div>
+            </div>
+
+            <div class="game-tray-wrapper">
+                <div id="game-tray" class="game-tray">
+                    <div class="tray-slot" data-slot="0"></div>
+                    <div class="tray-slot" data-slot="1"></div>
+                    <div class="tray-slot" data-slot="2"></div>
+                </div>
+            </div>
+
+            <div class="game-item-bar" id="game-item-bar">
+                <button class="item-slot" data-item="bomb">
+                    <i class="fas fa-bomb"></i>
+                    <span class="item-slot-count">3</span>
+                </button>
+                <button class="item-slot" data-item="shuffle">
+                    <i class="fas fa-random"></i>
+                    <span class="item-slot-count">2</span>
+                </button>
+                <button class="item-slot" data-item="hammer">
+                    <i class="fas fa-hammer"></i>
+                    <span class="item-slot-count">1</span>
+                </button>
+                <button class="item-slot" data-item="rainbow">
+                    <i class="fas fa-rainbow"></i>
+                    <span class="item-slot-count">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ボット対戦画面 -->
+        <section id="bot-battle-screen" class="screen">
+            <header class="battle-header">
+                <button class="game-btn" id="battle-exit-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="battle-title">VS BATTLE</div>
+                <button class="game-btn" id="battle-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </header>
+
+            <div class="battle-players">
+                <div class="battle-player battle-player-bot">
+                    <div class="battle-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="battle-info">
+                        <div class="battle-name" id="bot-name">AIボット</div>
+                        <div class="battle-score" id="bot-score">0</div>
+                        <div class="battle-difficulty" id="bot-difficulty">標準</div>
+                    </div>
+                    <div class="battle-hp">
+                        <div class="battle-hp-bar" id="bot-hp-bar" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="battle-vs">VS</div>
+
+                <div class="battle-player battle-player-user">
+                    <div class="battle-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="battle-info">
+                        <div class="battle-name">あなた</div>
+                        <div class="battle-score" id="user-battle-score">0</div>
+                    </div>
+                    <div class="battle-hp">
+                        <div class="battle-hp-bar" id="user-hp-bar" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="battle-board-container">
+                <canvas id="battle-board-canvas"></canvas>
+                <canvas id="battle-effects-canvas"></canvas>
+                <div id="battle-bot-thinking" class="battle-bot-thinking">
+                    <i class="fas fa-brain"></i>
+                    <span>思考中...</span>
+                </div>
+            </div>
+
+            <div class="battle-tray">
+                <div class="tray-slot" data-slot="0"></div>
+                <div class="tray-slot" data-slot="1"></div>
+                <div class="tray-slot" data-slot="2"></div>
+            </div>
+        </section>
+
+        <!-- 設定画面 -->
+        <section id="settings-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>設定</h2>
+                <div></div>
+            </header>
+
+            <div class="settings-content">
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="general">一般</button>
+                    <button class="settings-tab" data-tab="graphics">グラフィック</button>
+                    <button class="settings-tab" data-tab="animation">アニメ</button>
+                    <button class="settings-tab" data-tab="audio">音声</button>
+                    <button class="settings-tab" data-tab="controls">操作</button>
+                    <button class="settings-tab" data-tab="advanced">高度</button>
+                    <button class="settings-tab" data-tab="account">アカウント</button>
+                </div>
+
+                <div class="settings-panels">
+                    <!-- 一般設定 -->
+                    <div class="settings-panel active" data-panel="general">
+                        <div class="setting-group">
+                            <h3>言語</h3>
+                            <select id="setting-language" class="setting-select">
+                                <option value="ja">日本語</option>
+                                <option value="en">English</option>
+                                <option value="zh">中文</option>
+                                <option value="ko">한국어</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <h3>テーマ</h3>
+                            <div class="theme-grid">
+                                <button class="theme-btn active" data-theme="dark">ダーク</button>
+                                <button class="theme-btn" data-theme="light">ライト</button>
+                                <button class="theme-btn" data-theme="neon">ネオン</button>
+                                <button class="theme-btn" data-theme="pastel">パステル</button>
+                                <button class="theme-btn" data-theme="cyberpunk">サイバーパンク</button>
+                                <button class="theme-btn" data-theme="retro">レトロ</button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>振動フィードバック</span>
+                                <input type="checkbox" id="setting-vibration" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>通知</span>
+                                <input type="checkbox" id="setting-notifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- グラフィック設定 -->
+                    <div class="settings-panel" data-panel="graphics">
+                        <div class="setting-group">
+                            <h3>ブロックスタイル</h3>
+                            <div class="block-style-grid" id="block-style-grid">
+                                <button class="block-style-btn active" data-style="classic">
+                                    <div class="block-preview block-preview-classic"></div>
+                                    <span>クラシック</span>
+                                </button>
+                                <button class="block-style-btn" data-style="gradient">
+                                    <div class="block-preview block-preview-gradient"></div>
+                                    <span>グラデ</span>
+                                </button>
+                                <button class="block-style-btn" data-style="neon">
+                                    <div class="block-preview block-preview-neon"></div>
+                                    <span>ネオン</span>
+                                </button>
+                                <button class="block-style-btn" data-style="crystal">
+                                    <div class="block-preview block-preview-crystal"></div>
+                                    <span>クリスタル</span>
+                                </button>
+                                <button class="block-style-btn" data-style="wood">
+                                    <div class="block-preview block-preview-wood"></div>
+                                    <span>木製</span>
+                                </button>
+                                <button class="block-style-btn" data-style="metal">
+                                    <div class="block-preview block-preview-metal"></div>
+                                    <span>金属</span>
+                                </button>
+                                <button class="block-style-btn" data-style="glass">
+                                    <div class="block-preview block-preview-glass"></div>
+                                    <span>ガラス</span>
+                                </button>
+                                <button class="block-style-btn" data-style="holographic">
+                                    <div class="block-preview block-preview-holographic"></div>
+                                    <span>ホログラム</span>
+                                </button>
+                                <button class="block-style-btn" data-style="pixel">
+                                    <div class="block-preview block-preview-pixel"></div>
+                                    <span>ピクセル</span>
+                                </button>
+                                <button class="block-style-btn" data-style="candy">
+                                    <div class="block-preview block-preview-candy"></div>
+                                    <span>キャンディ</span>
+                                </button>
+                                <button class="block-style-btn" data-style="galaxy">
+                                    <div class="block-preview block-preview-galaxy"></div>
+                                    <span>ギャラクシー</span>
+                                </button>
+                                <button class="block-style-btn" data-style="fire">
+                                    <div class="block-preview block-preview-fire"></div>
+                                    <span>炎</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <h3>画質</h3>
+                            <div class="quality-buttons">
+                                <button class="quality-btn" data-quality="low">低</button>
+                                <button class="quality-btn" data-quality="medium">中</button>
+                                <button class="quality-btn active" data-quality="high">高</button>
+                                <button class="quality-btn" data-quality="ultra">超</button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>ブロック解像度</span>
+                                <span id="block-resolution-value">128px</span>
+                            </label>
+                            <input type="range" id="setting-resolution" min="32" max="256" value="128" step="16">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>シャドウ</span>
+                                <input type="checkbox" id="setting-shadows" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>ブルーム効果</span>
+                                <input type="checkbox" id="setting-bloom" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>パーティクル</span>
+                                <input type="checkbox" id="setting-particles" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>反射効果</span>
+                                <input type="checkbox" id="setting-reflection" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- アニメーション設定 -->
+                    <div class="settings-panel" data-panel="animation">
+                        <div class="setting-group">
+                            <label class="setting-toggle setting-toggle-main">
+                                <span>アニメーション</span>
+                                <input type="checkbox" id="setting-animation" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group super-animation-group">
+                            <label class="setting-toggle setting-toggle-super">
+                                <span class="super-label">
+                                    <i class="fas fa-star"></i> SUPER ANIMATION
+                                </span>
+                                <input type="checkbox" id="setting-super-animation">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <p class="setting-description">究極のアニメーションを有効化します（高性能デバイス推奨）</p>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>アニメーション速度</span>
+                                <span id="anim-speed-value">1.0x</span>
+                            </label>
+                            <input type="range" id="setting-anim-speed" min="0.5" max="2.0" value="1.0" step="0.1">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>ブロック落下アニメ</span>
+                                <input type="checkbox" id="setting-anim-drop" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>消去アニメ</span>
+                                <input type="checkbox" id="setting-anim-clear" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>コンボエフェクト</span>
+                                <input type="checkbox" id="setting-anim-combo" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>画面揺れ</span>
+                                <input type="checkbox" id="setting-anim-shake" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>スローモーション</span>
+                                <input type="checkbox" id="setting-anim-slowmo">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 音声設定 -->
+                    <div class="settings-panel" data-panel="audio">
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>マスター音量</span>
+                                <span id="master-vol-value">80%</span>
+                            </label>
+                            <input type="range" id="setting-master-vol" min="0" max="100" value="80">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>BGM音量</span>
+                                <span id="bgm-vol-value">70%</span>
+                            </label>
+                            <input type="range" id="setting-bgm-vol" min="0" max="100" value="70">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>効果音</span>
+                                <span id="sfx-vol-value">90%</span>
+                            </label>
+                            <input type="range" id="setting-sfx-vol" min="0" max="100" value="90">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>ボイス</span>
+                                <span id="voice-vol-value">80%</span>
+                            </label>
+                            <input type="range" id="setting-voice-vol" min="0" max="100" value="80">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>3Dサウンド</span>
+                                <input type="checkbox" id="setting-3d-sound" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 操作設定 -->
+                    <div class="settings-panel" data-panel="controls">
+                        <div class="setting-group">
+                            <h3>操作方法</h3>
+                            <div class="control-method-grid">
+                                <button class="control-method-btn active" data-control="drag">
+                                    <i class="fas fa-hand-pointer"></i>
+                                    <span>ドラッグ</span>
+                                </button>
+                                <button class="control-method-btn" data-control="tap">
+                                    <i class="fas fa-fingerprint"></i>
+                                    <span>タップ</span>
+                                </button>
+                                <button class="control-method-btn" data-control="swipe">
+                                    <i class="fas fa-arrows-alt"></i>
+                                    <span>スワイプ</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>ドラッグ感度</span>
+                                <span id="drag-sens-value">50%</span>
+                            </label>
+                            <input type="range" id="setting-drag-sens" min="0" max="100" value="50">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>ブロックオフセット</span>
+                                <span id="block-offset-value">20px</span>
+                            </label>
+                            <input type="range" id="setting-block-offset" min="0" max="100" value="20">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>プレースメント予測</span>
+                                <input type="checkbox" id="setting-placement-preview" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>スナップ機能</span>
+                                <input type="checkbox" id="setting-snap" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>左利きモード</span>
+                                <input type="checkbox" id="setting-lefty">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 高度な設定 -->
+                    <div class="settings-panel" data-panel="advanced">
+                        <div class="setting-group">
+                            <h3>パフォーマンス</h3>
+                            <label class="setting-slider">
+                                <span>FPS上限</span>
+                                <span id="fps-limit-value">60</span>
+                            </label>
+                            <input type="range" id="setting-fps-limit" min="30" max="144" value="60" step="30">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>物理エンジン有効化</span>
+                                <input type="checkbox" id="setting-physics" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>重力</span>
+                                <span id="gravity-value">1.0</span>
+                            </label>
+                            <input type="range" id="setting-gravity" min="0" max="3" value="1.0" step="0.1">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>反発力</span>
+                                <span id="bounce-value">0.5</span>
+                            </label>
+                            <input type="range" id="setting-bounce" min="0" max="1" value="0.5" step="0.05">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-slider">
+                                <span>摩擦</span>
+                                <span id="friction-value">0.3</span>
+                            </label>
+                            <input type="range" id="setting-friction" min="0" max="1" value="0.3" step="0.05">
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>デバッグモード</span>
+                                <input type="checkbox" id="setting-debug">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label class="setting-toggle">
+                                <span>FPS表示</span>
+                                <input type="checkbox" id="setting-fps-show">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <h3>データ管理</h3>
+                            <button class="setting-action-btn" id="setting-backup">
+                                <i class="fas fa-cloud-upload-alt"></i> データバックアップ
+                            </button>
+                            <button class="setting-action-btn" id="setting-restore">
+                                <i class="fas fa-cloud-download-alt"></i> データ復元
+                            </button>
+                            <button class="setting-action-btn setting-action-danger" id="setting-reset">
+                                <i class="fas fa-trash"></i> データリセット
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- アカウント -->
+                    <div class="settings-panel" data-panel="account">
+                        <div class="setting-group">
+                            <h3>プレイヤー名</h3>
+                            <input type="text" id="setting-username" class="setting-input" value="プレイヤー" maxlength="16">
+                        </div>
+                        <div class="setting-group">
+                            <h3>プレイヤーID</h3>
+                            <div class="player-id-box">
+                                <span id="player-id">BB-0000-0000-0000</span>
+                                <button class="copy-btn" id="copy-id-btn">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <button class="setting-action-btn" id="link-google">
+                                <i class="fab fa-google"></i> Googleアカウント連携
+                            </button>
+                            <button class="setting-action-btn" id="link-apple">
+                                <i class="fab fa-apple"></i> Apple ID連携
+                            </button>
+                        </div>
+                        <div class="setting-group">
+                            <a href="#" class="setting-link" data-link="terms">利用規約</a>
+                            <a href="#" class="setting-link" data-link="privacy">プライバシーポリシー</a>
+                            <a href="#" class="setting-link" data-link="licenses">オープンソースライセンス</a>
+                            <a href="#" class="setting-link" data-link="credits">クレジット</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ストーリーモード -->
+        <section id="story-screen" class="screen">
+            <header class="sub-header story-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>ストーリー</h2>
+                <button class="game-btn" id="story-info-btn">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+            </header>
+            <div class="story-content">
+                <div class="story-chapters" id="story-chapters">
+                    <!-- JS で挿入 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ストーリー - 物語表示 -->
+        <section id="story-dialog-screen" class="screen">
+            <div class="story-dialog-bg" id="story-dialog-bg"></div>
+            <div class="story-dialog-content">
+                <div class="story-character" id="story-character">
+                    <div class="story-character-portrait"></div>
+                </div>
+                <div class="story-dialog-box">
+                    <div class="story-speaker" id="story-speaker">???</div>
+                    <div class="story-text" id="story-text"></div>
+                    <div class="story-next-indicator">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+            <button class="story-skip-btn" id="story-skip-btn">
+                SKIP <i class="fas fa-forward"></i>
+            </button>
+        </section>
+
+        <!-- アイテム画面 -->
+        <section id="items-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>アイテム</h2>
+                <div class="sub-header-currency">
+                    <i class="fas fa-coins"></i>
+                    <span id="items-coins">0</span>
+                </div>
+            </header>
+            <div class="items-content">
+                <div class="items-tabs">
+                    <button class="items-tab active" data-items-tab="consumable">消費</button>
+                    <button class="items-tab" data-items-tab="boost">ブースト</button>
+                    <button class="items-tab" data-items-tab="special">特殊</button>
+                    <button class="items-tab" data-items-tab="rare">レア</button>
+                </div>
+                <div class="items-grid" id="items-grid">
+                    <!-- JS で挿入 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 強化画面 -->
+        <section id="upgrade-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>強化</h2>
+                <div class="sub-header-currency">
+                    <i class="fas fa-gem"></i>
+                    <span id="upgrade-gems">0</span>
+                </div>
+            </header>
+            <div class="upgrade-content">
+                <div class="upgrade-categories">
+                    <button class="upgrade-cat active" data-upgrade="score">スコア</button>
+                    <button class="upgrade-cat" data-upgrade="combo">コンボ</button>
+                    <button class="upgrade-cat" data-upgrade="item">アイテム</button>
+                    <button class="upgrade-cat" data-upgrade="special">特殊</button>
+                </div>
+                <div class="upgrade-list" id="upgrade-list">
+                    <!-- JS で挿入 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ショップ画面 -->
+        <section id="shop-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>ショップ</h2>
+                <div class="sub-header-currency">
+                    <i class="fas fa-gem"></i>
+                    <span id="shop-gems">0</span>
+                </div>
+            </header>
+            <div class="shop-content">
+                <div class="shop-tabs">
+                    <button class="shop-tab active" data-shop-tab="featured">注目</button>
+                    <button class="shop-tab" data-shop-tab="gems">ジェム</button>
+                    <button class="shop-tab" data-shop-tab="coins">コイン</button>
+                    <button class="shop-tab" data-shop-tab="bundles">バンドル</button>
+                    <button class="shop-tab" data-shop-tab="vip">VIP</button>
+                </div>
+                <div class="shop-items" id="shop-items">
+                    <!-- JS で挿入 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- コラボ画面 -->
+        <section id="collab-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2>コラボ</h2>
+                <div></div>
+            </header>
+            <div class="collab-content">
+                <div class="collab-banner-grid" id="collab-banner-grid">
+                    <!-- JS で挿入 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 利用規約画面 -->
+        <section id="terms-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h2 id="terms-title">利用規約</h2>
+                <div></div>
+            </header>
+            <div id="terms-tabs" class="terms-tabs">
+                <button data-terms-tab="tos" class="active">利用規約</button>
+                <button data-terms-tab="privacy">プライバシーポリシー</button>
+                <button data-terms-tab="law">特定商取引法</button>
+                <button data-terms-tab="eula">EULA</button>
+                <button data-terms-tab="license">ライセンス</button>
+            </div>
+            <div class="terms-content" id="terms-content">
+                <!-- JS で挿入 -->
+            </div>
+        </section>
+
+        <!-- アップグレード画面 -->
+        <section id="upgrades-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu"><i class="fas fa-chevron-left"></i></button>
+                <h2>アップグレード</h2>
+                <div></div>
+            </header>
+            <div id="upgrades-list" class="upgrades-list"></div>
+        </section>
+
+        <!-- 実績画面 -->
+        <section id="achievements-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu"><i class="fas fa-chevron-left"></i></button>
+                <h2>実績</h2>
+                <div></div>
+            </header>
+            <div id="achievements-list" class="achievements-list"></div>
+        </section>
+
+        <!-- ミッション画面 -->
+        <section id="missions-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu"><i class="fas fa-chevron-left"></i></button>
+                <h2>ミッション</h2>
+                <div></div>
+            </header>
+            <div id="missions-list" class="missions-list"></div>
+        </section>
+
+        <!-- クレジット画面 -->
+        <section id="credits-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu"><i class="fas fa-chevron-left"></i></button>
+                <h2>クレジット</h2>
+                <div></div>
+            </header>
+            <div class="credits-content">
+                <h3>Block Blast Ultimate</h3>
+                <p>Game Design &amp; Programming: Block Blast Studio</p>
+                <p>Graphics: High-Res Canvas Renderer (自家製)</p>
+                <p>Audio: WebAudio Oscillator Engine (自家製)</p>
+                <p>Physics: 軽量 2D 衝突シミュレータ (自家製)</p>
+                <p>Fonts: Orbitron, Noto Sans JP, Bangers</p>
+                <p>Icons: Font Awesome 6</p>
+                <p>Special Thanks: すべてのテストプレイヤーの皆様</p>
+                <p>© 2026 Block Blast Studio. All rights reserved.</p>
+            </div>
+        </section>
+
+        <!-- ボット選択画面 -->
+        <section id="botselect-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" data-back="main-menu"><i class="fas fa-chevron-left"></i></button>
+                <h2>ボット対戦</h2>
+                <div></div>
+            </header>
+            <div class="bot-difficulty-bar">
+                <button data-bot-difficulty="beginner">初心者</button>
+                <button data-bot-difficulty="easy">簡単</button>
+                <button data-bot-difficulty="normal" class="active">普通</button>
+                <button data-bot-difficulty="hard">ハード</button>
+                <button data-bot-difficulty="expert">エキスパート</button>
+                <button data-bot-difficulty="master">マスター</button>
+            </div>
+            <div id="bot-select-list" class="bot-select-list"></div>
+            <button id="bot-start-btn" class="bot-start-btn">対戦開始</button>
+        </section>
+
+        <!-- ポーズメニュー -->
+        <div id="pause-menu" class="modal">
+            <div class="modal-content pause-modal">
+                <h2>一時停止</h2>
+                <button class="modal-btn modal-btn-primary" id="pause-resume">
+                    <i class="fas fa-play"></i> 再開
+                </button>
+                <button class="modal-btn" id="pause-restart">
+                    <i class="fas fa-redo"></i> リスタート
+                </button>
+                <button class="modal-btn" id="pause-settings">
+                    <i class="fas fa-cog"></i> 設定
+                </button>
+                <button class="modal-btn modal-btn-danger" id="pause-exit">
+                    <i class="fas fa-door-open"></i> メニューに戻る
+                </button>
+            </div>
+        </div>
+
+        <!-- ゲームオーバーモーダル -->
+        <div id="gameover-modal" class="modal">
+            <div class="modal-content gameover-modal">
+                <div class="gameover-icon">
+                    <i class="fas fa-skull"></i>
+                </div>
+                <h2>ゲームオーバー</h2>
+                <div class="gameover-stats">
+                    <div class="gameover-stat">
+                        <span class="stat-label">スコア</span>
+                        <span id="gameover-score" class="stat-value">0</span>
+                    </div>
+                    <div class="gameover-stat">
+                        <span class="stat-label">コンボ最大</span>
+                        <span id="gameover-combo" class="stat-value">0</span>
+                    </div>
+                    <div class="gameover-stat">
+                        <span class="stat-label">消去ライン</span>
+                        <span id="gameover-lines" class="stat-value">0</span>
+                    </div>
+                    <div class="gameover-stat gameover-stat-reward">
+                        <span class="stat-label">獲得コイン</span>
+                        <span id="gameover-coins" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button class="modal-btn modal-btn-revive" id="gameover-revive">
+                    <i class="fas fa-heart"></i> 復活 (ジェム×50)
+                </button>
+                <button class="modal-btn modal-btn-primary" id="gameover-retry">
+                    <i class="fas fa-redo"></i> もう一度
+                </button>
+                <button class="modal-btn" id="gameover-menu">
+                    <i class="fas fa-home"></i> メニュー
+                </button>
+            </div>
+        </div>
+
+        <!-- コンボ演出レイヤー -->
+        <div id="combo-display" class="combo-display"></div>
+
+        <!-- SUPER アニメーションレイヤー -->
+        <div id="super-anim-layer" class="super-anim-layer"></div>
+
+        <!-- トースト通知 -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- FPS表示 -->
+        <div id="fps-display" class="fps-display" style="display: none;">FPS: 60</div>
+    </div>
+
+    <!-- ===== Scripts ===== -->
+    <!-- Core -->
+    <script src="js/core/constants.js"></script>
+    <script src="js/core/config.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/events.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/random.js"></script>
+    <script src="js/core/math-utils.js"></script>
+    
+    <!-- Data -->
+    <script src="js/data/blocks-data.js"></script>
+    <script src="js/data/colors-data.js"></script>
+    <script src="js/data/story-data.js"></script>
+    <script src="js/data/story-chapters.js"></script>
+    <script src="js/data/items-data.js"></script>
+    <script src="js/data/upgrades-data.js"></script>
+    <script src="js/data/shop-data.js"></script>
+    <script src="js/data/collab-data.js"></script>
+    <script src="js/data/achievements-data.js"></script>
+    <script src="js/data/missions-data.js"></script>
+    <script src="js/data/bot-data.js"></script>
+    <script src="js/data/terms-data.js"></script>
+    <script src="js/data/tips-data.js"></script>
+    
+    <!-- Engine -->
+    <script src="js/engine/canvas-manager.js"></script>
+    <script src="js/engine/renderer.js"></script>
+    <script src="js/engine/physics.js"></script>
+    <script src="js/engine/particle-system.js"></script>
+    <script src="js/engine/block-renderer.js"></script>
+    <script src="js/engine/high-res-renderer.js"></script>
+    <script src="js/engine/effects-renderer.js"></script>
+    <script src="js/engine/animator.js"></script>
+    <script src="js/engine/super-animator.js"></script>
+    <script src="js/engine/audio-engine.js"></script>
+    <script src="js/engine/input-handler.js"></script>
+    
+    <!-- Game Logic -->
+    <script src="js/game/board.js"></script>
+    <script src="js/game/block.js"></script>
+    <script src="js/game/piece-generator.js"></script>
+    <script src="js/game/block-generator.js"></script>
+    <script src="js/game/scoring.js"></script>
+    <script src="js/game/scorer.js"></script>
+    <script src="js/game/line-detector.js"></script>
+    <script src="js/game/combo-manager.js"></script>
+    <script src="js/game/game-manager.js"></script>
+    <script src="js/game/game-controller.js"></script>
+    <script src="js/game/game-loop.js"></script>
+    
+    <!-- AI -->
+    <script src="js/ai/bot-personality.js"></script>
+    <script src="js/ai/bot-strategies.js"></script>
+    <script src="js/ai/bot.js"></script>
+    <script src="js/bot/bot-base.js"></script>
+    <script src="js/bot/bot-evaluator.js"></script>
+    <script src="js/bot/bot-strategies.js"></script>
+    <script src="js/bot/bot-ai.js"></script>
+    
+    <!-- Input -->
+    <script src="js/input/touch-input.js"></script>
+    <script src="js/input/drag-controller.js"></script>
+    <script src="js/input/gesture-manager.js"></script>
+    
+    <!-- Managers -->
+    <script src="js/managers/audio-manager.js"></script>
+    <script src="js/managers/achievement-tracker.js"></script>
+    <script src="js/managers/mission-tracker.js"></script>
+    <script src="js/managers/inventory-manager.js"></script>
+    <script src="js/managers/notification-manager.js"></script>
+    <script src="js/managers/save-manager.js"></script>
+    <script src="js/managers/theme-manager.js"></script>
+    
+    <!-- Systems -->
+    <script src="js/systems/level-system.js"></script>
+    <script src="js/systems/upgrade-system.js"></script>
+    <script src="js/systems/item-system.js"></script>
+    <script src="js/systems/achievement-system.js"></script>
+    <script src="js/systems/mission-system.js"></script>
+    <script src="js/systems/currency-system.js"></script>
+    <script src="js/systems/shop-system.js"></script>
+    <script src="js/systems/collab-system.js"></script>
+    
+    <!-- UI -->
+    <script src="js/ui/screen-manager.js"></script>
+    <script src="js/ui/modal-manager.js"></script>
+    <script src="js/ui/toast.js"></script>
+    <script src="js/ui/loading.js"></script>
+    <script src="js/ui/title.js"></script>
+    <script src="js/ui/menu.js"></script>
+    <script src="js/ui/game-ui.js"></script>
+    <script src="js/ui/settings-ui.js"></script>
+    <script src="js/ui/story-ui.js"></script>
+    <script src="js/ui/items-ui.js"></script>
+    <script src="js/ui/upgrade-ui.js"></script>
+    <script src="js/ui/shop-ui.js"></script>
+    <script src="js/ui/collab-ui.js"></script>
+    <script src="js/ui/bot-battle-ui.js"></script>
+    <script src="js/ui/terms-ui.js"></script>
+    
+    <!-- Main -->
+    <script src="js/main.js"></script>
+</body>
+</html>

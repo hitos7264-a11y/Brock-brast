@@ -1,0 +1,143 @@
+/* ===== Theme Variations ===== */
+
+/* Dark (default) handled in variables.css */
+
+/* Light theme adjustments */
+[data-theme="light"] body {
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .screen {
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+[data-theme="light"] .bg-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .menu-header,
+[data-theme="light"] .sub-header,
+[data-theme="light"] .game-header {
+    background: #ffffff;
+}
+
+/* Neon theme */
+[data-theme="neon"] .screen {
+    background: radial-gradient(ellipse at top, #001a1a 0%, #000000 100%);
+}
+
+[data-theme="neon"] .score-value,
+[data-theme="neon"] .title-main {
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+[data-theme="neon"] .mode-card {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+[data-theme="neon"] .mode-card:active {
+    box-shadow: 0 0 20px #00ffff;
+}
+
+[data-theme="neon"] .game-progress-fill {
+    background: linear-gradient(90deg, #00ffff, #ff00ff);
+    box-shadow: 0 0 12px #00ffff;
+}
+
+/* Cyberpunk theme */
+[data-theme="cyberpunk"] .screen {
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a0f2e 50%, #0f0f1e 100%);
+    position: relative;
+}
+
+[data-theme="cyberpunk"] .screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 0, 128, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 128, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="cyberpunk"] .title-main {
+    background: linear-gradient(135deg, #ff0080, #00ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(3px 3px 0 #ff0080) drop-shadow(-3px -3px 0 #00ffff);
+}
+
+[data-theme="cyberpunk"] .mode-card::before {
+    background: linear-gradient(90deg, #ff0080, #00ffff);
+}
+
+/* Pastel theme */
+[data-theme="pastel"] .screen {
+    background: linear-gradient(135deg, #fef3f2 0%, #fef0c7 50%, #e0f2fe 100%);
+}
+
+[data-theme="pastel"] .title-main {
+    background: linear-gradient(135deg, #f9a8d4, #c084fc, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+[data-theme="pastel"] .mode-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+/* Retro theme */
+[data-theme="retro"] .screen {
+    background: #2d1b00;
+    position: relative;
+}
+
+[data-theme="retro"] .screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255, 107, 53, 0.05) 2px,
+            transparent 4px
+        );
+    pointer-events: none;
+}
+
+[data-theme="retro"] .title-main {
+    font-family: var(--font-display);
+    background: linear-gradient(180deg, #ffd23f 0%, #ff6b35 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(4px 4px 0 #7f1d1d);
+}
+
+[data-theme="retro"] .mode-card {
+    background: #3d2b10;
+    border: 2px solid #ff6b35;
+    border-radius: 0;
+    image-rendering: pixelated;
+}
+
+[data-theme="retro"] .mode-card-icon {
+    border-radius: 0;
+    background: #2d1b00;
+}
+
+[data-theme="retro"] .btn,
+[data-theme="retro"] .modal-btn,
+[data-theme="retro"] .title-start-btn {
+    border-radius: 0;
+    border: 3px solid #ff6b35;
+}

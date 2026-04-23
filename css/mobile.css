@@ -1,0 +1,205 @@
+/* ===== Mobile Specific Optimizations ===== */
+
+/* 小さい画面 (iPhone SE等) */
+@media (max-width: 380px) {
+    :root {
+        --board-size: min(92vw, 360px);
+    }
+    
+    .title-main {
+        font-size: 52px;
+    }
+    
+    .title-sub {
+        font-size: 16px;
+        letter-spacing: 6px;
+    }
+    
+    .menu-mode-grid {
+        gap: 6px;
+    }
+    
+    .mode-card {
+        padding: 12px;
+    }
+    
+    .mode-card-info h3 {
+        font-size: 12px;
+    }
+    
+    .score-value {
+        font-size: 24px;
+    }
+    
+    .feature-btn {
+        font-size: 9px;
+    }
+    
+    .feature-btn i {
+        font-size: 16px;
+    }
+    
+    .item-slot {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+    
+    .block-style-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 横向き */
+@media (orientation: landscape) and (max-height: 500px) {
+    #game-screen {
+        flex-direction: row;
+    }
+    
+    .game-header,
+    .game-sub-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+    
+    .game-main {
+        flex: 1;
+        padding: 40px var(--space-md) var(--space-md);
+    }
+    
+    .game-tray-wrapper {
+        flex-shrink: 0;
+        width: auto;
+    }
+    
+    .game-tray {
+        flex-direction: column;
+        min-height: auto;
+        min-width: 100px;
+    }
+    
+    .tray-slot {
+        min-height: 80px;
+        min-width: 80px;
+    }
+    
+    .title-main {
+        font-size: 48px;
+    }
+    
+    .title-blocks {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .title-block {
+        width: 34px;
+        height: 34px;
+    }
+    
+    .tb-1 { left: 9px; }
+    .tb-2 { left: 51px; }
+    .tb-3 { left: 93px; }
+    .tb-4 { top: 42px; left: 9px; }
+    .tb-5 { top: 42px; left: 51px; }
+    .tb-6 { top: 42px; left: 93px; }
+    .tb-7 { top: 84px; left: 9px; }
+    .tb-8 { top: 84px; left: 51px; }
+    .tb-9 { top: 84px; left: 93px; }
+}
+
+/* 大きい画面 (タブレット) */
+@media (min-width: 768px) {
+    :root {
+        --board-size: min(80vw, 500px);
+    }
+    
+    .menu-main {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .menu-mode-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .menu-features {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* タッチデバイス対応 */
+@media (hover: none) and (pointer: coarse) {
+    .mode-card:hover,
+    .feature-btn:hover,
+    .nav-btn:hover {
+        background: initial;
+    }
+}
+
+/* iPhone ノッチ対応 */
+@supports (padding: max(0px)) {
+    .menu-header,
+    .game-header,
+    .sub-header,
+    .battle-header {
+        padding-top: max(var(--space-md), calc(var(--safe-top) + 4px));
+    }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark mode preference */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .block-preview {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Hover devices */
+@media (hover: hover) {
+    .mode-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-primary);
+    }
+    
+    .feature-btn:hover {
+        background: var(--bg-tertiary);
+        color: var(--color-primary-light);
+    }
+    
+    .modal-btn:hover {
+        transform: scale(1.02);
+    }
+    
+    .shop-item:hover {
+        transform: translateY(-2px);
+    }
+    
+    .item-card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .upgrade-buy-btn:hover {
+        filter: brightness(1.1);
+    }
+}

@@ -1,0 +1,202 @@
+/* ===== Upgrades Screen ===== */
+
+.upgrade-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.upgrade-categories {
+    display: flex;
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-xs);
+    background: var(--bg-secondary);
+    border-bottom: var(--border-thin);
+    flex-shrink: 0;
+}
+
+.upgrade-cat {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    transition: all var(--timing-fast);
+}
+
+.upgrade-cat.active {
+    background: var(--grad-primary);
+    color: white;
+}
+
+.upgrade-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.upgrade-item {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    border: var(--border-thin);
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+    overflow: hidden;
+}
+
+.upgrade-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--color-primary-light);
+    flex-shrink: 0;
+}
+
+.upgrade-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.upgrade-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.upgrade-desc {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    line-height: 1.4;
+    margin-bottom: var(--space-xs);
+}
+
+.upgrade-level-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.upgrade-level-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-round);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+}
+
+.upgrade-level-segment {
+    flex: 1;
+    background: var(--bg-primary);
+    border-radius: 2px;
+    transition: all var(--timing-fast);
+}
+
+.upgrade-level-segment.filled {
+    background: var(--grad-primary);
+    box-shadow: 0 0 4px var(--color-primary);
+}
+
+.upgrade-level-segment.max {
+    background: var(--grad-gold);
+    box-shadow: 0 0 4px var(--color-accent);
+}
+
+.upgrade-level-text {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    flex-shrink: 0;
+}
+
+.upgrade-buy-btn {
+    padding: 10px 16px;
+    background: var(--grad-primary);
+    color: white;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    box-shadow: var(--shadow-glow-primary);
+    flex-shrink: 0;
+    min-width: 70px;
+}
+
+.upgrade-buy-btn:active {
+    transform: scale(0.96);
+}
+
+.upgrade-buy-btn .upgrade-cost {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+}
+
+.upgrade-buy-btn .upgrade-cost i {
+    color: #fbbf24;
+    font-size: 10px;
+}
+
+.upgrade-buy-btn.disabled {
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.upgrade-buy-btn.max-level {
+    background: var(--grad-gold);
+    color: #2d1b00;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+}
+
+.upgrade-current-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-round);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-success);
+}
+
+.upgrade-next-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-round);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    margin-left: 6px;
+}
+
+.upgrade-next-value::before {
+    content: '→';
+    color: var(--text-muted);
+    margin-right: 2px;
+}
